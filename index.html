@@ -2,16 +2,25 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0e0f12" />
   <title>KasperInTheWild</title>
+  <meta name="description" content="Selected travel, trail, and road photography by KasperInTheWild." />
+  <meta property="og:title" content="KasperInTheWild" />
+  <meta property="og:description" content="Selected travel, trail, and road photography by KasperInTheWild." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e0f12'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23e05a3a'/%3E%3C/svg%3E" />
   <style>
     :root {
       --bg: #0e0f12;
       --surface: #17191f;
+      --surface-hi: #20232c;
       --border: #262933;
       --text: #f3f4f6;
       --muted: #9ca3af;
       --accent: #e05a3a;
+      --accent-soft: rgba(224, 90, 58, 0.14);
+      --accent-border: rgba(224, 90, 58, 0.45);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -24,13 +33,14 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      -webkit-font-smoothing: antialiased;
     }
 
     main {
       width: 100%;
-      max-width: 1120px;
+      max-width: 1360px;
       margin: 0 auto;
-      padding: 40px 20px 64px;
+      padding: 40px 24px 72px;
       flex: 1;
     }
 
@@ -40,14 +50,29 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 16px;
-      padding-bottom: 28px;
-      margin-bottom: 32px;
+      padding-bottom: 24px;
+      margin-bottom: 36px;
       border-bottom: 1px solid var(--border);
     }
 
     .brand h1 {
-      font-size: 1.6rem;
-      letter-spacing: -0.02em;
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 2px;
+    }
+
+    .brand h1::after {
+      content: "";
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-left: 2px;
+      transform: translateY(-1px);
     }
 
     .brand p {
@@ -58,61 +83,142 @@
 
     .actions {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
+      align-items: center;
     }
 
     .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
       background: var(--surface);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 9px 15px;
-      border-radius: 8px;
-      font-size: 0.88rem;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
       font-weight: 600;
+      font-family: inherit;
       text-decoration: none;
       cursor: pointer;
-      transition: border-color 0.15s, background 0.15s;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+
+    .btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
     }
 
     .btn:hover {
       border-color: var(--accent);
-      background: #20232c;
+      background: var(--surface-hi);
+      color: #fff;
+    }
+
+    .btn-primary {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: #ffdcd3;
+    }
+
+    .btn-primary:hover {
+      background: rgba(224, 90, 58, 0.24);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .btn-sm svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    .btn:focus-visible,
+    .lb-btn:focus-visible,
+    .spot-card:focus-visible,
+    .tile:focus-visible,
+    .footer-links a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
     }
 
     .section-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
       margin-bottom: 14px;
     }
 
     .section-head h2 {
-      font-size: 0.95rem;
+      font-size: 0.82rem;
+      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-head h2::before {
+      content: "";
+      width: 3px;
+      height: 12px;
+      border-radius: 2px;
+      background: var(--accent);
+    }
+
+    .photo-count {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    /* Loading shimmer placeholder */
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    .spot-card,
+    .tile {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(
+        100deg,
+        var(--surface) 30%,
+        #1f222a 50%,
+        var(--surface) 70%
+      );
+      background-size: 200% 100%;
+      animation: shimmer 1.6s ease-in-out infinite;
+      cursor: pointer;
+    }
+
+    .spot-card.is-loaded,
+    .tile.is-loaded {
+      animation: none;
+      background: var(--surface);
     }
 
     /* Random Spotlight Strip */
     .spotlight {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      margin-bottom: 44px;
-    }
-
-    @media (max-width: 720px) {
-      .spotlight { grid-template-columns: 1fr; }
+      gap: 12px;
+      margin-bottom: 48px;
     }
 
     .spot-card {
       aspect-ratio: 4 / 3;
-      border-radius: 10px;
-      overflow: hidden;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      cursor: pointer;
+      border-radius: 8px;
     }
 
     .spot-card img {
@@ -120,38 +226,44 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.3s ease;
+      opacity: 0;
+      transition: opacity 0.3s ease, transform 0.35s ease;
     }
 
-    .spot-card:hover img {
-      transform: scale(1.04);
+    .spot-card img.loaded {
+      opacity: 1;
+    }
+
+    .spot-card:hover img.loaded {
+      transform: scale(1.03);
     }
 
     /* Full Gallery Masonry */
     .gallery {
-      columns: 4 220px;
-      column-gap: 12px;
+      columns: 4 260px;
+      column-gap: 10px;
     }
 
     .tile {
       break-inside: avoid;
-      margin-bottom: 12px;
-      border-radius: 8px;
-      overflow: hidden;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      cursor: pointer;
+      margin-bottom: 10px;
+      border-radius: 6px;
     }
 
     .tile img {
       width: 100%;
       height: auto;
       display: block;
-      transition: opacity 0.2s ease, transform 0.25s ease;
+      opacity: 0;
+      transition: opacity 0.25s ease, transform 0.3s ease;
     }
 
-    .tile:hover img {
-      transform: scale(1.03);
+    .tile img.loaded {
+      opacity: 1;
+    }
+
+    .tile:hover img.loaded {
+      transform: scale(1.025);
     }
 
     .status {
@@ -164,60 +276,152 @@
     .lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.92);
-      display: none;
+      background: rgba(10, 11, 14, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
       align-items: center;
       justify-content: center;
       padding: 24px;
       z-index: 100;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pinch-zoom;
     }
 
-    .lightbox.open { display: flex; }
+    .lightbox.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
 
     .lightbox img {
       max-width: 92vw;
-      max-height: 88vh;
+      max-height: 86vh;
       object-fit: contain;
       border-radius: 6px;
+      opacity: 0;
+      transition: opacity 0.18s ease, transform 0.2s ease;
+      will-change: transform, opacity;
+    }
+
+    .lightbox img.loaded {
+      opacity: 1;
     }
 
     .lb-btn {
       position: fixed;
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.1);
       color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       width: 42px;
       height: 42px;
       border-radius: 50%;
-      font-size: 1.3rem;
+      font-size: 1.35rem;
+      line-height: 1;
       cursor: pointer;
       display: grid;
       place-items: center;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
 
-    .lb-btn:hover { background: rgba(255, 255, 255, 0.24); }
-    .lb-close { top: 20px; right: 22px; }
-    .lb-prev { left: 20px; top: 50%; transform: translateY(-50%); }
-    .lb-next { right: 20px; top: 50%; transform: translateY(-50%); }
+    .lb-btn:hover {
+      background: rgba(224, 90, 58, 0.28);
+      border-color: var(--accent);
+    }
+
+    .lb-close {
+      top: calc(18px + env(safe-area-inset-top));
+      right: calc(20px + env(safe-area-inset-right));
+    }
+
+    .lb-prev {
+      left: calc(18px + env(safe-area-inset-left));
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .lb-next {
+      right: calc(18px + env(safe-area-inset-right));
+      top: 50%;
+      transform: translateY(-50%);
+    }
 
     .lb-counter {
       position: fixed;
-      bottom: 18px;
+      bottom: calc(18px + env(safe-area-inset-bottom));
       left: 50%;
       transform: translateX(-50%);
-      color: var(--muted);
-      font-size: 0.85rem;
-      background: rgba(0, 0, 0, 0.65);
-      padding: 5px 12px;
+      color: var(--text);
+      font-size: 0.82rem;
+      font-variant-numeric: tabular-nums;
+      background: rgba(14, 15, 18, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 5px 14px;
       border-radius: 999px;
     }
 
+    /* Footer */
     footer {
-      text-align: center;
-      padding: 20px;
+      border-top: 1px solid var(--border);
       color: var(--muted);
       font-size: 0.82rem;
-      border-top: 1px solid var(--border);
+    }
+
+    .footer-inner {
+      width: 100%;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    @media (max-width: 720px) {
+      .spotlight { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      main { padding: 28px 16px 52px; }
+      header { padding-bottom: 20px; margin-bottom: 28px; }
+      .lightbox { padding: 14px; }
+      .lightbox img { max-width: 96vw; max-height: 84vh; }
+      .lb-prev, .lb-next { display: none; }
+      .footer-inner {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px 16px;
+      }
+      .footer-links { justify-content: center; gap: 14px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .spot-card, .tile { animation: none; }
+      .spot-card img, .tile img, .lightbox, .lightbox img { transition: none; }
     }
   </style>
 </head>
@@ -228,174 +432,7 @@
         <h1>KasperInTheWild</h1>
         <p id="subtitle">Selected photos</p>
       </div>
-      <div class="actions">
-        <button class="btn" id="shuffle-btn" type="button">↻ Shuffle</button>
-        <a class="btn" id="album-link" href="https://photos.app.goo.gl/zntpiVSbSn6L2Nr5A" target="_blank" rel="noopener">
-          Full Album ↗
-        </a>
-        <a class="btn" href="https://www.instagram.com/kasperinthewild/" target="_blank" rel="noopener">
-          Instagram ↗
-        </a>
-        <a class="btn" href="https://www.tiktok.com/@kasperinthewild" target="_blank" rel="noopener">
-          TikTok ↗
-        </a>
-      </div>
-    </header>
-
-    <div id="status" class="status">Loading photos…</div>
-
-    <section id="spotlight-section" style="display:none;">
-      <div class="section-head">
-        <h2>Random Picks</h2>
-      </div>
-      <div id="spotlight" class="spotlight"></div>
-    </section>
-
-    <section id="gallery-section" style="display:none;">
-      <div class="section-head">
-        <h2>All Photos</h2>
-        <span id="photo-count" style="color:var(--muted); font-size:0.85rem;"></span>
-      </div>
-      <div id="gallery" class="gallery"></div>
-    </section>
-  </main>
-
-  <footer>KasperInTheWild</footer>
-
-  <div id="lightbox" class="lightbox" aria-hidden="true">
-    <button class="lb-btn lb-close" id="lb-close" aria-label="Close">×</button>
-    <button class="lb-btn lb-prev" id="lb-prev" aria-label="Previous">‹</button>
-    <img id="lb-img" alt="Full size photo" />
-    <button class="lb-btn lb-next" id="lb-next" aria-label="Next">›</button>
-    <div class="lb-counter" id="lb-counter"></div>
-  </div>
-
-  <script>
-    let allPhotos = [];
-    let currentIndex = 0;
-
-    const statusEl = document.getElementById("status");
-    const spotlightSection = document.getElementById("spotlight-section");
-    const spotlightEl = document.getElementById("spotlight");
-    const gallerySection = document.getElementById("gallery-section");
-    const galleryEl = document.getElementById("gallery");
-    const lightbox = document.getElementById("lightbox");
-    const lbImg = document.getElementById("lb-img");
-    const lbCounter = document.getElementById("lb-counter");
-
-    function shuffleArray(arr) {
-      const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy;
-    }
-
-    function renderSpotlight() {
-      spotlightEl.innerHTML = "";
-      const picks = shuffleArray(allPhotos.map((p, idx) => ({ ...p, idx }))).slice(0, 3);
-
-      picks.forEach((photo) => {
-        const card = document.createElement("div");
-        card.className = "spot-card";
-        const img = document.createElement("img");
-        img.src = `${photo.url}=w1000-no`;
-        img.alt = "Featured photo";
-        img.loading = "eager";
-        card.appendChild(img);
-        card.addEventListener("click", () => openLightbox(photo.idx));
-        spotlightEl.appendChild(card);
-      });
-    }
-
-    function renderGallery() {
-      galleryEl.innerHTML = "";
-      allPhotos.forEach((photo, idx) => {
-        const tile = document.createElement("div");
-        tile.className = "tile";
-        const img = document.createElement("img");
-        img.src = `${photo.url}=w640-no`;
-        img.width = photo.width;
-        img.height = photo.height;
-        img.alt = `Photo ${idx + 1}`;
-        img.loading = "lazy";
-        tile.appendChild(img);
-        tile.addEventListener("click", () => openLightbox(idx));
-        galleryEl.appendChild(tile);
-      });
-    }
-
-    function openLightbox(index) {
-      currentIndex = index;
-      updateLightbox();
-      lightbox.classList.add("open");
-      lightbox.setAttribute("aria-hidden", "false");
-    }
-
-    function updateLightbox() {
-      const photo = allPhotos[currentIndex];
-      lbImg.src = `${photo.url}=w2048-no`;
-      lbCounter.textContent = `${currentIndex + 1} / ${allPhotos.length}`;
-    }
-
-    function closeLightbox() {
-      lightbox.classList.remove("open");
-      lightbox.setAttribute("aria-hidden", "true");
-      lbImg.src = "";
-    }
-
-    function stepLightbox(delta) {
-      currentIndex = (currentIndex + delta + allPhotos.length) % allPhotos.length;
-      updateLightbox();
-    }
-
-    async function init() {
-      try {
-        const res = await fetch("./photos.json", { cache: "no-cache" });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-
-        allPhotos = data.photos || [];
-        if (!allPhotos.length) {
-          statusEl.textContent = "No photos synced yet.";
-          return;
-        }
-
-        if (data.title) {
-          document.getElementById("subtitle").textContent = data.title;
-        }
-        document.getElementById("photo-count").textContent = `${allPhotos.length} photos`;
-
-        statusEl.style.display = "none";
-        spotlightSection.style.display = "block";
-        gallerySection.style.display = "block";
-
-        renderSpotlight();
-        renderGallery();
-      } catch (err) {
-        statusEl.textContent = "Run the 'Sync Google Photos Album' GitHub Action once to generate photos.json.";
-        console.error(err);
-      }
-    }
-
-    document.getElementById("shuffle-btn").addEventListener("click", renderSpotlight);
-    document.getElementById("lb-close").addEventListener("click", closeLightbox);
-    document.getElementById("lb-prev").addEventListener("click", () => stepLightbox(-1));
-    document.getElementById("lb-next").addEventListener("click", () => stepLightbox(1));
-
-    lightbox.addEventListener("click", (e) => {
-      if (e.target === lightbox) closeLightbox();
-    });
-
-    document.addEventListener("keydown", (e) => {
-      if (!lightbox.classList.contains("open")) return;
-      if (e.key === "Escape") closeLightbox();
-      if (e.key === "ArrowLeft") stepLightbox(-1);
-      if (e.key === "ArrowRight") stepLightbox(1);
-    });
-
-    init();
-  </script>
-</body>
-</html>
+      <nav class="actions" aria-label="Links">
+        <a class="btn btn-primary" id="album-link" href="https://photos.app.goo.gl/zntpiVSbSn6L2Nr5A" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width
